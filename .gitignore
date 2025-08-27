@@ -1,0 +1,53 @@
+# Java build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# IDE-specific files
+# Eclipse / Spring Tools Suite
+.project
+.classpath
+.settings/
+bin/
+
+# IntelliJ IDEA
+*.iml
+.idea/
+out/
+
+# VS Code
+.vscode/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Maven
+.mvn/
+!mvn/wrapper/maven-wrapper.jar
+**/mvnw
+**/mvnw.cmd
+
+# Environment files
+.env
+*.properties.local
+*.yml.local
+
+# Test reports
+test-output/
+surefire-reports/
+
+# Temporary files
+*.swp
+*.swo
+*.tmp
+
+# Dependency directories (if using frontend tools)
+node_modules/
+dist/
+
