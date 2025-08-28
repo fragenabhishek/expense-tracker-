@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -15,9 +16,7 @@ import java.util.List;
 public class ExpenseController {
 
     private final ExpenseService expenseService;
-//    public ExpenseController(ExpenseService expenseService) {
-//        this.expenseService = expenseService;
-//    }
+
 
     @PostMapping
     public ResponseEntity<Expense> createExpense(@Valid @RequestBody ExpenseRequest request) {
@@ -29,4 +28,17 @@ public class ExpenseController {
     public ResponseEntity<List<Expense>> getExpense(){
     	return ResponseEntity.ok(expenseService.getAllExpenses());
     }
+    
+    @PutMapping("/{id}")
+    public ResponseEntity<Expense> updateExpense(@PathVariable Long id, @Valid @RequestBody ExpenseRequest request) {
+        Expense updated = expenseService.updateExpense(id, request);
+        return ResponseEntity.ok(updated);
+    }
+    
+    @DeleteMapping("/{id}")
+    public void deleteExpense(@PathVariable Long id) {
+       expenseService.deleteExpense(id);
+    }
+
+
 }
