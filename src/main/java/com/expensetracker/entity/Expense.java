@@ -25,4 +25,6 @@ public class Expense {
     private String description;
 
     private LocalDate date;
+
+    
 }
