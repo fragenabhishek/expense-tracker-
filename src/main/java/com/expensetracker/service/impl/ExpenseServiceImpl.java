@@ -10,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -34,11 +36,10 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
 
-
 	@Override
-	public List<Expense> getAllExpenses() {
+	public Page<Expense> getAllExpenses(Pageable pageable) {
 		
-		return expenseRepository.findAll();
+		return expenseRepository.findAll(pageable);
 	}
 
 

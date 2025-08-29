@@ -5,6 +5,10 @@ import com.expensetracker.entity.Expense;
 import com.expensetracker.service.ExpenseService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -25,8 +29,12 @@ public class ExpenseController {
     }
     
     @GetMapping
-    public ResponseEntity<List<Expense>> getExpense(){
-    	return ResponseEntity.ok(expenseService.getAllExpenses());
+    public ResponseEntity<Page<Expense>> getAllExpense(
+    			@RequestParam(defaultValue = "0")int page,
+    			@RequestParam(defaultValue = "5")int size,
+    			@RequestParam(defaultValue = "date") String sortBy){
+    	PageRequest pageable = PageRequest.of(page, size, Sort.by(sortBy).descending());
+    	return ResponseEntity.ok(expenseService.getAllExpenses(pageable));
     }
     
     @PutMapping("/{id}")
