@@ -37,9 +37,15 @@ public class ExpenseServiceImpl implements ExpenseService {
 
 
 	@Override
-	public Page<Expense> getAllExpenses(Pageable pageable) {
+	public Page<Expense> getAllExpenses(String category, Pageable pageable) {
 		
-		return expenseRepository.findAll(pageable);
+		if(category != null && !category.isBlank()) {
+			return expenseRepository.findByCategory(category, pageable);
+		}else {
+			return expenseRepository.findAll(pageable);
+		}
+	
+	
 	}
 
 

@@ -11,9 +11,10 @@ import com.expensetracker.entity.Expense;
 
 public interface ExpenseService {
     Expense createExpense(ExpenseRequest request);
-    Page<Expense> getAllExpenses(Pageable pageable);
+   
     Expense updateExpense(Long id, ExpenseRequest request);
     void deleteExpense(Long id);
+	Page<Expense> getAllExpenses(String category, Pageable pageable);
     
 
 

@@ -6,6 +6,7 @@ import com.expensetracker.service.ExpenseService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.apache.coyote.BadRequestException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -28,13 +30,19 @@ public class ExpenseController {
         return ResponseEntity.ok(savedExpense);
     }
     
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("date", "title", "amount");
+    
     @GetMapping
     public ResponseEntity<Page<Expense>> getAllExpense(
     			@RequestParam(defaultValue = "0")int page,
     			@RequestParam(defaultValue = "5")int size,
-    			@RequestParam(defaultValue = "date") String sortBy){
+    			@RequestParam(defaultValue = "date") String sortBy,
+    			@RequestParam (defaultValue = "")String category) throws BadRequestException{
+    	if(!ALLOWED_SORT_FIELDS.contains(sortBy)) {
+    		throw new BadRequestException("Invalid sort field: " + sortBy);
+    	}
     	PageRequest pageable = PageRequest.of(page, size, Sort.by(sortBy).descending());
-    	return ResponseEntity.ok(expenseService.getAllExpenses(pageable));
+    	return ResponseEntity.ok(expenseService.getAllExpenses(category,pageable));
     }
     
     @PutMapping("/{id}")
